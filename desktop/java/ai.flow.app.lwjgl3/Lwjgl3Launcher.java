@@ -66,6 +66,7 @@ public class Lwjgl3Launcher {
 		configuration.setForegroundFPS(25);
 		configuration.setWindowIcon("icons/flow-pilot.png");
 		configuration.setBackBufferConfig(8, 8, 8, 8, 16, 0, 8);
+		configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
 		return configuration;
 	}
 }

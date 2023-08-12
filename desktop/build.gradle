@@ -28,6 +28,8 @@ dependencies {
 	implementation project(path: ':common')
 	implementation project(path: ':launcher')
 	implementation "com.squareup.okhttp3:okhttp:4.10.0"
+	implementation 'org.jocl:jocl:2.0.4'
+
 }
 
 import org.gradle.internal.os.OperatingSystem

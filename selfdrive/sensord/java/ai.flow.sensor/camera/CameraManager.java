@@ -125,6 +125,7 @@ public class CameraManager extends SensorInterface implements Runnable {
     }
 
     public void processFrame(Mat frame){
+	if(null == frame)return;
         // correct color-space.
         Imgproc.cvtColor(frame, frame, Imgproc.COLOR_BGR2RGB);
         Mat currFrame = frame;
@@ -195,7 +196,7 @@ public class CameraManager extends SensorInterface implements Runnable {
                     ph.releaseAll();}
             }
             else if ((diff - deltaTime) > 5){
-                System.out.println("[WARNING]: " + frameDataTopic + " camera lagging by " + (diff-deltaTime) + " ms");
+                //System.out.println("[WARNING]: " + frameDataTopic + " camera lagging by " + (diff-deltaTime) + " ms");
             }
         }
     }
