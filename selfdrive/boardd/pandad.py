@@ -115,7 +115,7 @@ def main_android_no_root() -> NoReturn:
     subprocess.run(["termux-usb", "-r", "-e", "./boardd", panda_descriptor], check=True)
 
 def main() -> NoReturn:
-  first_run = True
+  first_run = False
   params = Params()
 
   while True:

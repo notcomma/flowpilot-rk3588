@@ -125,7 +125,7 @@ public class CameraManager extends SensorInterface implements Runnable {
     }
 
     public void processFrame(Mat frame){
-	if(null == frame)return;
+	if(null == frame || frame.empty())return;
         // correct color-space.
         Imgproc.cvtColor(frame, frame, Imgproc.COLOR_BGR2RGB);
         Mat currFrame = frame;
