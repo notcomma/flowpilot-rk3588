@@ -1,7 +1,7 @@
 set -e
 source ./.env
 
-export WIDE_ROAD_CAMERA_SOURCE="selfdrive/assets/tmp" # no affect on android
+#export WIDE_ROAD_CAMERA_SOURCE="selfdrive/assets/tmp" # no affect on android
 export ROAD_CAMERA_SOURCE="selfdrive/assets/tmp" # no affect on android
 export USE_GPU="0" # no affect on android, gpu always used on android
 export PASSIVE="0"
@@ -36,8 +36,8 @@ if pgrep -x "flowinit" > /dev/null
         exit
     else
         # start a tmux pane
-        tmux new-session -d -s "flowpilot" "scons && flowinit"
-        tmux attach -t flowpilot
+        scons && flowinit
+
 fi
 
 while true; do sleep 1; done
