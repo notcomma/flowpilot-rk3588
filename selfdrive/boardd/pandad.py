@@ -115,11 +115,13 @@ def main_android_no_root() -> NoReturn:
     subprocess.run(["termux-usb", "-r", "-e", "./boardd", panda_descriptor], check=True)
 
 def main() -> NoReturn:
-  first_run = False
+  first_run = True
   params = Params()
-
+  count = 0
   while True:
     try:
+      count += 1
+      cloudlog.event("pandad.flash_and_connect", count=count)
       params.remove("PandaSignatures")
 
       # Flash all Pandas in DFU mode
@@ -134,11 +136,13 @@ def main() -> NoReturn:
       if len(panda_serials) == 0:
         if first_run:
           cloudlog.info("No pandas found, resetting internal panda")
+          print("Panda not found, waiting...")
           HARDWARE.reset_internal_panda()
           time.sleep(2)  # wait to come back up
         continue
 
       cloudlog.info(f"{len(panda_serials)} panda(s) found, connecting - {panda_serials}")
+      print("panda(s) found, connecting:"
 
       # Flash pandas
       pandas: List[Panda] = []
@@ -146,15 +150,15 @@ def main() -> NoReturn:
         pandas.append(flash_panda(serial))
 
       # check health for lost heartbeat
-      for panda in pandas:
-        health = panda.health()
-        if health["heartbeat_lost"]:
-          params.put_bool("PandaHeartbeatLost", True)
-          cloudlog.event("heartbeat lost", deviceState=health, serial=panda.get_usb_serial())
+      #for panda in pandas:
+      #  health = panda.health()
+      #  if health["heartbeat_lost"]:
+      #    params.put_bool("PandaHeartbeatLost", True)
+      #    cloudlog.event("heartbeat lost", deviceState=health, serial=panda.get_usb_serial())
 
-        if first_run:
-          cloudlog.info(f"Resetting panda {panda.get_usb_serial()}")
-          panda.reset()
+      #  if first_run:
+      #    cloudlog.info(f"Resetting panda {panda.get_usb_serial()}")
+      #    panda.reset()
 
       # sort pandas to have deterministic order
       pandas.sort(key=cmp_to_key(panda_sort_cmp))

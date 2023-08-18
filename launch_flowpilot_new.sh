@@ -13,7 +13,7 @@ fi
 #CAMERAID1=$(lsusb -v -d 0bda:3035| grep -i serial|awk '{print $2}')
 #CAMERAID2=$(lsusb -v -d 280d:40a6| grep -i serial|awk '{print $2}')
 CAMERAID1=0
-CAMERAID2=2
+CAMERAID2=0
 if [ -n "${CAMERAID1}" ];then
   CAMERAID1=0
 fi
@@ -41,8 +41,8 @@ export ZMQ_MESSAGING_PROTOCOL="TCP" # TCP, INTER_PROCESS, SHARED_MEMORY
 #export DEVICE_ADDR="127.0.0.1" # connect to external device running flowpilot over same network. useful for livestreaming.
 
 export SIMULATION="1"
-export FINGERPRINT="HONDA CIVIC 2016"
-#export FINGERPRINT="TOYOTA COROLLA HYBRID TSS2 2019"
+#export FINGERPRINT="HONDA CIVIC 2016"
+export FINGERPRINT="TOYOTA COROLLA HYBRID TSS2 2019"
 
 ## android specific ##
 export USE_SNPE="0" # only works for snapdragon devices.
