@@ -142,23 +142,11 @@ def main() -> NoReturn:
         continue
 
       cloudlog.info(f"{len(panda_serials)} panda(s) found, connecting - {panda_serials}")
-      print("panda(s) found, connecting:"
-
+      print("panda(s) found, connecting")
       # Flash pandas
-      pandas: List[Panda] = []
+      pandas = []
       for serial in panda_serials:
         pandas.append(flash_panda(serial))
-
-      # check health for lost heartbeat
-      #for panda in pandas:
-      #  health = panda.health()
-      #  if health["heartbeat_lost"]:
-      #    params.put_bool("PandaHeartbeatLost", True)
-      #    cloudlog.event("heartbeat lost", deviceState=health, serial=panda.get_usb_serial())
-
-      #  if first_run:
-      #    cloudlog.info(f"Resetting panda {panda.get_usb_serial()}")
-      #    panda.reset()
 
       # sort pandas to have deterministic order
       pandas.sort(key=cmp_to_key(panda_sort_cmp))

@@ -10,26 +10,11 @@ lsusb |grep -i camera > /dev/null
 if [ "$?" -ne "0" ];then
   exit 1
 fi
-#CAMERAID1=$(lsusb -v -d 0bda:3035| grep -i serial|awk '{print $2}')
-#CAMERAID2=$(lsusb -v -d 280d:40a6| grep -i serial|awk '{print $2}')
-CAMERAID1=0
-CAMERAID2=0
-if [ -n "${CAMERAID1}" ];then
-  CAMERAID1=0
-fi
-
-if [ -n "${CAMERAID2}" ];then
-  CAMERAID2=2
-fi
 
 source ./.env
 export DISPLAY=:0
-export WIDE_ROAD_CAMERA_SOURCE="/dev/video${CAMERAID2}" # no affect on android
-export ROAD_CAMERA_SOURCE="/dev/video${CAMERAID1}" # no affect on android
-
-echo "WIDE_ROAD_CAMERA_SOURCE $WIDE_ROAD_CAMERA_SOURCE"
-echo "ROAD_CAMERA_SOURCE $ROAD_CAMERA_SOURCE"
-
+#export WIDE_ROAD_CAMERA_SOURCE="/dev/video0" # no affect on android
+export ROAD_CAMERA_SOURCE="/dev/video0" # no affect on android
 export USE_GPU="1" # no affect on android, gpu always used on android
 export PASSIVE="0"
 export NOSENSOR="1"
@@ -56,7 +41,9 @@ then
     echo "set -g mouse on" >> .tmux.conf # enable mouse scrolling in tmux
 fi
 
-rm hs_err_pid*.log||true
+if [ -f hs_err_pid*.log ];then
+  rm hs_err_pid*.log
+fi
 
 if pgrep -x "flowinit" > /dev/null
     then
