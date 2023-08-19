@@ -74,7 +74,8 @@ def get_device_state():
   
   # desktops have bad temperature readings causing false positives.
   if not is_android():
-    msg.deviceState.cpuTempC = [0.0]*8
+    # give a thermal, not precise but adequate
+    msg.deviceState.cpuTempC = [temps.get("soc_thermal")[0].current]*8
 
   msg.deviceState.networkType = log.DeviceState.NetworkType.none
   msg.deviceState.networkStrength = log.DeviceState.NetworkStrength.unknown
