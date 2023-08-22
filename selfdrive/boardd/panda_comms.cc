@@ -8,9 +8,9 @@
 static int init_usb_ctx(libusb_context **context) {
   assert(context != nullptr);
 
-  #ifdef LIBUSB_OPTION_WEAK_AUTHORITY // present in special proot android build.
-    libusb_set_option(NULL, LIBUSB_OPTION_WEAK_AUTHORITY);
-  #endif
+  //#ifdef LIBUSB_OPTION_WEAK_AUTHORITY // present in special proot android build.
+  //  libusb_set_option(NULL, LIBUSB_OPTION_WEAK_AUTHORITY);
+  //#endif
   int err = libusb_init(context);
   if (err != 0) {
     LOGE("libusb initialization error");
