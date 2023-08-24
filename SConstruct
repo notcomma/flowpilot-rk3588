@@ -214,7 +214,7 @@ SConscript([
 # build submodules
 SConscript([
   'opendbc/can/SConscript',
-  'panda/SConscript',
+  #'panda/SConscript',
 ])
 
 SConscript(['SConscript'])
