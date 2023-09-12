@@ -16,7 +16,7 @@ export DISPLAY=:0
 export ROAD_CAMERA_SOURCE="/dev/video0" # no affect on android
 export USE_GPU="1" # no affect on android, gpu always used on android
 export PASSIVE="0"
-#export NOSENSOR="1"
+export NOSENSOR="1"
 #export MSGQ="1"
 #export USE_PARAMS_NATIVE="1"
 export ZMQ_MESSAGING_PROTOCOL="TCP" # TCP, INTER_PROCESS, SHARED_MEMORY
@@ -30,6 +30,7 @@ export FINGERPRINT="TOYOTA COROLLA HYBRID TSS2 2019"
 
 ## android specific ##
 export USE_SNPE="0" # only works for snapdragon devices.
+export SKIP_FW_QUERY=1
 
 
 if ! command -v tmux &> /dev/null
