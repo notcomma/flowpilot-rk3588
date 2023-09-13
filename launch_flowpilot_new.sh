@@ -13,7 +13,7 @@ fi
 source ./.env
 export DISPLAY=:0
 #export WIDE_ROAD_CAMERA_SOURCE="/dev/video0" # no affect on android
-export ROAD_CAMERA_SOURCE="/dev/video0" # no affect on android
+export ROAD_CAMERA_SOURCE="/dev/video20" # no affect on android
 export USE_GPU="1" # no affect on android, gpu always used on android
 export PASSIVE="0"
 export NOSENSOR="1"

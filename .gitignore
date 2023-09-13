@@ -127,3 +127,5 @@ env.bak/
 venv.bak/
 
 !**/.gitkeep
+
+launch_flowpilot_new.sh

@@ -62,9 +62,10 @@ public class Lwjgl3Launcher {
 		Lwjgl3ApplicationConfiguration configuration = new Lwjgl3ApplicationConfiguration();
 		configuration.setTitle("flow-pilot");
 		configuration.setWindowedMode(1280, 720);
-		configuration.setResizable(false);
-		configuration.setForegroundFPS(25);
+		configuration.setResizable(true);
+		configuration.setForegroundFPS(30);
 		configuration.setWindowIcon("icons/flow-pilot.png");
+		configuration.setAutoIconify(true);
 		configuration.setBackBufferConfig(8, 8, 8, 8, 16, 0, 8);
 		configuration.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
 		return configuration;
