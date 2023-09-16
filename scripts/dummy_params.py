@@ -23,6 +23,6 @@ p.put_bool('IsMetric', True)
 p.put_bool('IsLdwEnabled', False)
 p.put_bool('Passive', False)
 p.put_bool('FlowpilotEnabledToggle', True)
-p.put_bool('WideCameraOnly', False)
+p.put_bool('WideCameraOnly', True)
 
 print("done")
