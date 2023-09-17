@@ -133,5 +133,5 @@ if __name__ == "__main__":
       t.start()
 
     for t in reversed(threads):
-        t.join()
+      t.join()
 

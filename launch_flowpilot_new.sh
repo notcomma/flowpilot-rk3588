@@ -12,8 +12,8 @@ fi
 
 source ./.env
 export DISPLAY=:0
-#export WIDE_ROAD_CAMERA_SOURCE="/dev/video0" # no affect on android
-export ROAD_CAMERA_SOURCE="/dev/video20" # no affect on android
+export WIDE_ROAD_CAMERA_SOURCE="/dev/video20" # no affect on android
+#export ROAD_CAMERA_SOURCE="/dev/video22" # no affect on android
 export USE_GPU="1" # no affect on android, gpu always used on android
 export PASSIVE="0"
 export NOSENSOR="1"
@@ -25,8 +25,8 @@ export ZMQ_MESSAGING_PROTOCOL="TCP" # TCP, INTER_PROCESS, SHARED_MEMORY
 #export DEVICE_ADDR="127.0.0.1" # connect to external device running flowpilot over same network. useful for livestreaming.
 
 export SIMULATION="1"
-#export FINGERPRINT="HONDA CIVIC 2016"
-export FINGERPRINT="TOYOTA COROLLA HYBRID TSS2 2019"
+export FINGERPRINT="HONDA CIVIC 2016"
+#export FINGERPRINT="TOYOTA COROLLA HYBRID TSS2 2019"
 
 ## android specific ##
 export USE_SNPE="0" # only works for snapdragon devices.
