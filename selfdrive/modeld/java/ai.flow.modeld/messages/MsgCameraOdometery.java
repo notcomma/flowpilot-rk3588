@@ -50,16 +50,16 @@ public class MsgCameraOdometery extends MessageBase {
         }
     }
 
-    public void fill(ParsedOutputs parsed, long timestamp, long frameId) {
+    public void fill(ParsedOutputs parsed, long timestamp, int frameId) {
         odometry.setTimestampEof(timestamp);
-        odometry.setTimestampEof(frameId);
+        odometry.setFrameId(frameId);
 
         for (int i = 0; i < 3; i++) {
 
             rot.set(i, parsed.rot[i]);
             rotStd.set(i, parsed.rotStd[i]);
             trans.set(i, parsed.trans[i]);
-            transStd.set(i, parsed.trans[i]);
+            transStd.set(i, parsed.transStd[i]);
         }
     }
 }
