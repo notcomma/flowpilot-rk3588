@@ -3,7 +3,21 @@ package ai.flow.modeld;
 // Core java classes
 
 public class CommonModelF2 {
+    public static final int SIZE_ModelOutputPlans = 19820 / 4;
+    public static final int SIZE_ModelOutputLaneLines = 2144 / 4;
+    public static final int SIZE_ModelOutputRoadEdges = 1056 / 4;
+    public static final int SIZE_ModelOutputLeads = 420 / 4;
+    public static final int SIZE_ModelOutputStopLines = 208 / 4;
+    public static final int SIZE_ModelOutputMeta = 352 / 4;
+    public static final int SIZE_ModelOutputPose = 48 / 4;
+    public static final int SIZE_ModelOutputLinesXY = 1056 / 4;
+    public static final int SIZE_ModelOutputStopLinePrediction = 68 / 4;
+    public static final int SIZE_Total = SIZE_ModelOutputPlans + SIZE_ModelOutputLaneLines + SIZE_ModelOutputRoadEdges +
+                                         SIZE_ModelOutputLeads + SIZE_ModelOutputStopLines + SIZE_ModelOutputMeta +
+                                         SIZE_ModelOutputPose;
+    public static final int SIZE_ModelOutputLeadPrediction = 204 / 4;
     public static final int DESIRE_LEN = 8;
+    public static final int STOP_LINE_MHP_N = 3;
     public static final int TRAJECTORY_SIZE = 33;
 
     public static final int DESIRE_PRED_SIZE = 32;
@@ -32,6 +46,7 @@ public class CommonModelF2 {
     public static final int RE_IDX = LL_PROB_IDX + 8;
     public static final int LEAD_IDX = RE_IDX + 2*2*2*33;
     public static final int LEAD_PROB_IDX = LEAD_IDX + LEAD_MHP_N * LEAD_MHP_GROUP_SIZE;
+    public static final int STOP_SIGN_IDX = LEAD_IDX + SIZE_ModelOutputLeads;
     public static final int DESIRE_STATE_IDX = LEAD_PROB_IDX + 3;
     public static final int META_IDX = DESIRE_STATE_IDX + DESIRE_LEN;
     public static final int POSE_IDX = META_IDX + OTHER_META_SIZE + DESIRE_PRED_SIZE;

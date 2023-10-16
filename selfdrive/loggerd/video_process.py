@@ -106,4 +106,5 @@ def segment_sync_videos():
         print("processed video", video_name)
 
 if __name__ == "__main__":
-    segment_sync_videos()
+    #segment_sync_videos()
+    pass

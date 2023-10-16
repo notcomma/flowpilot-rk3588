@@ -31,6 +31,7 @@ public class Parser {
     public Map<String, float[]> net_outputs = new HashMap<String, float[]>();
     public float[] plan_t_arr = new float[TRAJECTORY_SIZE];
     public float[] best_plan = new float[PLAN_MHP_GROUP_SIZE];
+    public float stopSignProb;
 
     public SizeMapArrayPool pool = new SizeMapArrayPool();
 
@@ -43,6 +44,7 @@ public class Parser {
         net_outputs.put("leadProb", new float[DESIRE_STATE_IDX - LEAD_PROB_IDX]);
         net_outputs.put("meta", new float[POSE_IDX - DESIRE_STATE_IDX]);
         net_outputs.put("pose", new float[OUTPUT_SIZE - POSE_IDX]);
+	net_outputs.put("stopLines", new float[SIZE_ModelOutputStopLines]);
         net_outputs.put("state", new float[TEMPORAL_SIZE]);
     }
 
@@ -289,7 +291,15 @@ public class Parser {
         }
     }
 
-    
+    public void fill_stopline(float[] data) {
+	stopSignProb = 0;
+        for (int i = 0; i<STOP_LINE_MHP_N; i++) {
+	    float prob = data[(STOP_SIGN_IDX + SIZE_ModelOutputStopLinePrediction * (i + 1)) - 1];
+            if (prob > stopSignProb)
+                stopSignProb = prob;
+        }
+    }
+
     public void fill_sigmoid(float[] input, float[] output, int offset, int len, int stride)
     {
         for (int i=0; i<len; i++)
@@ -349,6 +359,7 @@ public class Parser {
         copyOfRange(outs, net_outputs.get("pose"), POSE_IDX, OUTPUT_SIZE);
 
         getBestPlan(outs, best_plan, PLAN_IDX);
+	fill_stopline(outs);
 
         plan_t_arr[0] = 0.0f;
         for (int xidx=1, tidx=0; xidx<TRAJECTORY_SIZE; xidx++) {
